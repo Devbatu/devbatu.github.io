@@ -71,6 +71,15 @@ img { max-width: 100%; display: block; }
   opacity: 0.55;
 }
 .bg-glow { position: fixed; z-index: -1; border-radius: 50%; filter: blur(130px); opacity: 0.4; pointer-events: none; will-change: transform; }
+/* Arka plan kaplan hologramı (tam ekran, kutusuz) */
+.holo-bg {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: -1; opacity: 0.3; pointer-events: none;
+  filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.45));
+}
+:root[data-theme="light"] .holo-bg { opacity: 0.2; }
+@media (max-width: 760px) { .holo-bg { display: none; } }
+
 .bg-glow-1 { width: 520px; height: 520px; top: -160px; left: -140px; background: #7c8bff; }
 .bg-glow-2 { width: 480px; height: 480px; top: 260px; right: -180px; background: #b06bff; opacity: 0.3; }
 :root[data-theme="light"] .bg-glow { opacity: 0.22; }
@@ -248,7 +257,17 @@ em.grad-text { font-style: italic; }
 
 /* ── Statement (scrub reveal) ─────────────────────────────── */
 .statement { padding: 130px 0; }
-.statement-text { font-size: clamp(1.6rem, 4.4vw, 3.2rem); font-weight: 700; line-height: 1.28; letter-spacing: -0.025em; max-width: 16ch; }
+.statement-wrap { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+.statement-text { font-size: clamp(1.6rem, 4.4vw, 3.2rem); font-weight: 700; line-height: 1.28; letter-spacing: -0.025em; max-width: 16ch; flex: 1; }
+
+/* Hologram (scroll-scrub 3D wireframe) */
+.holo-stage { position: relative; width: 340px; height: 340px; flex-shrink: 0; display: grid; place-items: center; }
+.holo-canvas { position: relative; z-index: 2; width: 320px; height: 320px; }
+.holo-glow { position: absolute; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(34,211,238,0.35), rgba(124,139,255,0.12) 50%, transparent 70%); filter: blur(24px); animation: holoPulse 3.6s ease-in-out infinite; }
+@keyframes holoPulse { 0%,100% { opacity: 0.55; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.08); } }
+.holo-scan { position: absolute; z-index: 3; inset: 10px; border-radius: 50%; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(34,211,238,0.08) 0 2px, transparent 2px 5px); mix-blend-mode: screen; mask: radial-gradient(circle, #000 62%, transparent 66%); -webkit-mask: radial-gradient(circle, #000 62%, transparent 66%); }
+.holo-base { position: absolute; bottom: 34px; width: 190px; height: 30px; border-radius: 50%; background: radial-gradient(ellipse, rgba(34,211,238,0.5), transparent 70%); filter: blur(5px); z-index: 1; animation: holoPulse 3.6s ease-in-out infinite; }
+.holo-label { position: absolute; bottom: 6px; z-index: 4; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent-3); opacity: 0.8; text-shadow: 0 0 8px rgba(34,211,238,0.6); }
 .statement-text .w { display: inline-block; opacity: 0.16; transition: opacity 0.35s var(--ease); }
 .statement-text .w.lit { opacity: 1; }
 .statement-text .w em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -429,18 +448,40 @@ a.work-row { text-decoration: none; color: inherit; }
 @keyframes twinkle { 0%,100% { opacity: 0; transform: scale(0.3) rotate(0deg); } 50% { opacity: 1; transform: scale(1.1) rotate(90deg); } }
 
 .mascot-vis { position: relative; z-index: 2; display: block; filter: drop-shadow(0 14px 22px rgba(0,0,0,0.45)) drop-shadow(0 0 14px rgba(176,107,255,0.5)); }
+.mascot-acc { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; filter: drop-shadow(0 0 3px rgba(34,211,238,0.55)); }
+.mascot.use-svg .mascot-acc { display: none; } /* aksesuarlar fotoğrafa göre konumlu */
 .mascot[data-side="left"] .mascot-vis { transform: scaleX(-1); }             /* sola geçince aynala */
-.mascot-img { height: 172px; width: auto; display: block; animation: mascotAlive 3.6s ease-in-out infinite; transform-origin: bottom center; }
-.mascot-svg { display: none; animation: mascotAlive 3.6s ease-in-out infinite; transform-origin: bottom center; }
+.mascot-img { height: 172px; width: auto; display: block; animation: idolDance 3s ease-in-out infinite; transform-origin: bottom center; }
+.mascot-svg { display: none; animation: idolDance 3s ease-in-out infinite; transform-origin: bottom center; }
 .mascot.use-svg .mascot-img { display: none; }
 .mascot.use-svg .mascot-svg { display: block; }
-/* Karakter "canlı": nefes al + salın + ara ara hopla */
-@keyframes mascotAlive {
-  0%   { transform: translateY(0)     rotate(-2.5deg) scale(1, 1); }
-  25%  { transform: translateY(-10px) rotate(0deg)    scale(1.02, 0.98); }
-  50%  { transform: translateY(-15px) rotate(2.5deg)  scale(0.98, 1.02); }
-  70%  { transform: translateY(-6px)  rotate(1deg)    scale(1.01, 0.99); }
-  100% { transform: translateY(0)     rotate(-2.5deg) scale(1, 1); }
+/* İdol dansı: ritmik zıpla + sağa-sola salın + sevimli hop + squash */
+@keyframes idolDance {
+  0%   { transform: translateY(0)    rotate(-5deg) scale(1, 1); }
+  12%  { transform: translateY(-13px) rotate(-5deg) scale(0.97, 1.04); }
+  24%  { transform: translateY(0)    rotate(5deg)  scale(1.03, 0.97); }
+  36%  { transform: translateY(-13px) rotate(5deg)  scale(0.97, 1.04); }
+  48%  { transform: translateY(0)    rotate(-5deg) scale(1.03, 0.97); }
+  56%  { transform: translateY(-30px) rotate(7deg)  scale(1.05, 1.06); } /* neşeli hop */
+  64%  { transform: translateY(0)    rotate(-7deg) scale(1.08, 0.88); } /* iniş squash */
+  72%  { transform: translateY(-7px)  rotate(0deg)  scale(0.97, 1.05); }
+  84%  { transform: translateY(0)    rotate(4deg)  scale(1.02, 0.98); }
+  94%  { transform: translateY(-9px)  rotate(-4deg) scale(0.99, 1.02); }
+  100% { transform: translateY(0)    rotate(-5deg) scale(1, 1); }
+}
+/* Uçuşan idol efektleri (kalp / nota / yıldız) */
+.mascot-emotes { position: absolute; inset: -30% -25% 0 -25%; z-index: 5; pointer-events: none; }
+.mascot-emotes i { position: absolute; bottom: 30%; font-size: 15px; font-style: normal; opacity: 0; animation: emoteFloat 2.8s ease-in infinite; }
+.mascot-emotes i:nth-child(1) { left: 8%;  animation-delay: 0s;   }
+.mascot-emotes i:nth-child(2) { left: 78%; animation-delay: 0.5s; font-size: 13px; }
+.mascot-emotes i:nth-child(3) { left: 30%; animation-delay: 1.0s; font-size: 12px; }
+.mascot-emotes i:nth-child(4) { left: 90%; animation-delay: 1.5s; }
+.mascot-emotes i:nth-child(5) { left: -2%; animation-delay: 2.0s; font-size: 13px; }
+.mascot-emotes i:nth-child(6) { left: 55%; animation-delay: 2.4s; font-size: 11px; }
+@keyframes emoteFloat {
+  0%   { opacity: 0; transform: translateY(0) scale(0.4) rotate(-10deg); }
+  20%  { opacity: 1; transform: translateY(-30px) scale(1) rotate(8deg); }
+  100% { opacity: 0; transform: translateY(-95px) scale(0.7) rotate(-14deg); }
 }
 .mascot .eye { animation: blinkEye 4.5s infinite; transform-origin: center; }
 @keyframes blinkEye { 0%,92%,100% { transform: scaleY(1); } 96% { transform: scaleY(0.08); } }
@@ -482,6 +523,9 @@ a.work-row { text-decoration: none; color: inherit; }
   .about-grid { grid-template-columns: 1fr; gap: 36px; }
   .work-row { grid-template-columns: 40px 1fr auto; gap: 16px; }
   .work-desc { display: none; }
+  .statement-wrap { flex-direction: column; gap: 30px; }
+  .holo-stage { width: 300px; height: 300px; }
+  .holo-canvas { width: 280px; height: 280px; }
 
   /* Mobil menü */
   .menu-btn { display: inline-flex; }

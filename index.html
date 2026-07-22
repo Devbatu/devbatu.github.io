@@ -15,6 +15,7 @@
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <canvas id="holoBg" class="holo-bg" aria-hidden="true"></canvas>
 
   <!-- NAV -->
   <header class="nav" id="nav">
@@ -112,13 +113,17 @@
       <div class="marquee-track" id="marqueeTrack"></div>
     </div>
 
-    <!-- STATEMENT (pinned scrub) -->
+    <!-- STATEMENT + HOLOGRAM (scroll-scrub 3D) -->
     <section class="statement" id="statement">
-      <div class="container">
-        <p class="statement-text" id="statementText">
-          Kurumsal ERP sistemlerinden yapay zekâ destekli SaaS ürünlerine kadar,
-          ölçeklenebilir ve zarif dijital deneyimler inşa ediyorum.
-        </p>
+      <div class="container statement-wrap">
+        <p class="statement-text" id="statementText"></p>
+        <div class="holo-stage" aria-hidden="true">
+          <div class="holo-glow"></div>
+          <canvas id="holo" class="holo-canvas"></canvas>
+          <div class="holo-scan"></div>
+          <div class="holo-base"></div>
+          <div class="holo-label">// scroll-driven 3D</div>
+        </div>
       </div>
     </section>
 
@@ -251,6 +256,7 @@
      <span class="mascot-aura"></span>
      <span class="mascot-ring2"></span>
      <span class="mascot-sparks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+     <span class="mascot-emotes"><i>💕</i><i>🎵</i><i>⭐</i><i>💖</i><i>🎶</i><i>✨</i></span>
      <span class="mascot-vis">
       <img class="mascot-img" id="mascotImg" src="assets/mascot.png" alt="Rehber karakter" />
       <svg class="mascot-svg" viewBox="0 0 160 200" width="112" height="140" xmlns="http://www.w3.org/2000/svg">
@@ -299,6 +305,27 @@
         <circle cx="58" cy="112" r="4" fill="#ff9a9a" opacity="0.5"/>
         <circle cx="102" cy="112" r="4" fill="#ff9a9a" opacity="0.5"/>
         <path d="M70 120 Q80 128 90 120" stroke="#a85c3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      </svg>
+      <!-- Aksesuarlar: gözlük + M kolye (fotoğrafın üstüne biner) -->
+      <svg class="mascot-acc" viewBox="0 0 112 172" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Gözlük -->
+        <g class="acc-glasses">
+          <rect x="30" y="58" width="22" height="16" rx="7" fill="rgba(34,211,238,0.12)" stroke="#0e1116" stroke-width="3.4"/>
+          <rect x="60" y="58" width="22" height="16" rx="7" fill="rgba(34,211,238,0.12)" stroke="#0e1116" stroke-width="3.4"/>
+          <rect x="30.5" y="58.5" width="21" height="15" rx="6.5" fill="none" stroke="#22d3ee" stroke-width="1.1" opacity="0.9"/>
+          <rect x="60.5" y="58.5" width="21" height="15" rx="6.5" fill="none" stroke="#22d3ee" stroke-width="1.1" opacity="0.9"/>
+          <path d="M52 65 q4 -3 8 0" fill="none" stroke="#0e1116" stroke-width="3"/>
+          <path d="M30 63 l-9 -2" stroke="#0e1116" stroke-width="3" stroke-linecap="round"/>
+          <path d="M82 63 l9 -2" stroke="#0e1116" stroke-width="3" stroke-linecap="round"/>
+          <path d="M34 61 l12 0" stroke="#eafffb" stroke-width="1.2" opacity="0.55" stroke-linecap="round"/>
+        </g>
+        <!-- M kolye -->
+        <g class="acc-necklace">
+          <path d="M44 132 Q56 150 68 132" fill="none" stroke="#ffd24a" stroke-width="1.8"/>
+          <circle cx="56" cy="150" r="8.5" fill="#ffd24a" stroke="#c99a1f" stroke-width="1"/>
+          <circle cx="56" cy="150" r="8.5" fill="none" stroke="#fff3c4" stroke-width="0.8" opacity="0.6"/>
+          <text x="56" y="154" text-anchor="middle" font-family="Georgia, serif" font-size="9" font-weight="700" fill="#7a5b12">M</text>
+        </g>
       </svg>
      </span>
     </button>

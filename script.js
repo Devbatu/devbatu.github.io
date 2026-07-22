@@ -494,6 +494,144 @@ function mascotFirst() {
 }
 mascotBody.addEventListener("click", () => mascot.classList.add("show"));
 
+// ── Hologram (scroll-scrub 3D wireframe, kütüphanesiz) ─────
+(function holo() {
+  const canvas = $("#holo");
+  if (!canvas || reduceMotion) return;
+  const ctx = canvas.getContext("2d");
+  const section = $("#statement");
+  let W = 320, H = 320;
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth || 320; H = canvas.clientHeight || 320;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize, { passive: true });
+
+  // Icosahedron köşe + kenarları
+  const t = (1 + Math.sqrt(5)) / 2, nrm = Math.hypot(1, t);
+  const V = [[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]].map(v => v.map(c => c / nrm));
+  const E = [[0,1],[0,5],[0,7],[0,10],[0,11],[1,5],[1,7],[1,8],[1,9],[2,3],[2,4],[2,6],[2,10],[2,11],[3,4],[3,6],[3,8],[3,9],[4,5],[4,9],[4,11],[5,9],[5,11],[6,7],[6,8],[6,10],[7,8],[7,10],[8,9],[10,11]];
+  function rot(p, ax, ay) {
+    let [x, y, z] = p;
+    const cy = Math.cos(ay), sy = Math.sin(ay); [x, z] = [x * cy - z * sy, x * sy + z * cy];
+    const cx = Math.cos(ax), sx = Math.sin(ax); [y, z] = [y * cx - z * sx, y * sx + z * cx];
+    return [x, y, z];
+  }
+  function draw() {
+    const now = performance.now() / 1000;
+    const rect = section.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const prog = clamp((vh - rect.top) / (vh + rect.height), 0, 1); // scroll-scrub
+    const ay = now * 0.25 + prog * Math.PI * 4;          // scroll ilerledikçe dönüş
+    const ax = 0.45 + Math.sin(now * 0.3) * 0.15 + prog * Math.PI * 1.2;
+
+    ctx.clearRect(0, 0, W, H);
+    const R = Math.min(W, H) * 0.34, cx = W / 2, cy = H / 2, f = 2.6;
+    const pts = V.map(v => {
+      const r = rot(v, ax, ay); const s = f / (r[2] + 3.2);
+      return { x: cx + r[0] * R * s, y: cy + r[1] * R * s, z: r[2] };
+    });
+    ctx.lineWidth = 1.4; ctx.lineCap = "round"; ctx.shadowBlur = 8; ctx.shadowColor = "rgba(34,211,238,0.9)";
+    E.forEach(([a, b]) => {
+      const pa = pts[a], pb = pts[b], alpha = 0.32 + ((pa.z + pb.z) / 2 + 1) / 2 * 0.62;
+      const g = ctx.createLinearGradient(pa.x, pa.y, pb.x, pb.y);
+      g.addColorStop(0, `rgba(124,139,255,${alpha})`); g.addColorStop(1, `rgba(34,211,238,${alpha})`);
+      ctx.strokeStyle = g; ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+    });
+    ctx.shadowBlur = 10;
+    pts.forEach(p => { ctx.fillStyle = `rgba(185,240,255,${0.4 + (p.z + 1) / 2 * 0.6})`; ctx.beginPath(); ctx.arc(p.x, p.y, 1.9, 0, Math.PI * 2); ctx.fill(); });
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+
+
+
+
+// ── Arka plan: basit dönen wireframe 3B şekiller ──────────
+(function holoShapes() {
+  const canvas = $("#holoBg");
+  if (!canvas || reduceMotion || coarse) return;
+  const ctx = canvas.getContext("2d");
+  let W = 800, H = 800, DPR = 1;
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth || window.innerWidth; H = canvas.clientHeight || window.innerHeight;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize, { passive: true });
+
+  // — Primitifler —
+  const t = (1 + Math.sqrt(5)) / 2, nrm = Math.hypot(1, t);
+  const icosa = {
+    v: [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map(p => p.map(c => c / nrm)),
+    e: [[0, 1], [0, 5], [0, 7], [0, 10], [0, 11], [1, 5], [1, 7], [1, 8], [1, 9], [2, 3], [2, 4], [2, 6], [2, 10], [2, 11], [3, 4], [3, 6], [3, 8], [3, 9], [4, 5], [4, 9], [4, 11], [5, 9], [5, 11], [6, 7], [6, 8], [6, 10], [7, 8], [7, 10], [8, 9], [10, 11]],
+  };
+  const octa = {
+    v: [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]],
+    e: [[0, 2], [0, 3], [0, 4], [0, 5], [1, 2], [1, 3], [1, 4], [1, 5], [2, 4], [2, 5], [3, 4], [3, 5]],
+  };
+  const cube = {
+    v: [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]].map(p => p.map(c => c * 0.7)),
+    e: [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]],
+  };
+
+  // — Sahnedeki şekiller (ekran konumu, boyut, hız) —
+  const shapes = [
+    { g: icosa, x: 0.17, y: 0.28, s: 0.13, sx: 0.18, sy: 0.26, ph: 0 },
+    { g: octa, x: 0.83, y: 0.58, s: 0.11, sx: 0.30, sy: 0.16, ph: 1.7 },
+    { g: cube, x: 0.30, y: 0.80, s: 0.10, sx: 0.22, sy: 0.20, ph: 3.1 },
+    { g: octa, x: 0.68, y: 0.16, s: 0.075, sx: 0.24, sy: 0.30, ph: 4.5 },
+  ];
+
+  function rot(p, ax, ay) {
+    let [x, y, z] = p;
+    const c1 = Math.cos(ay), s1 = Math.sin(ay); [x, z] = [x * c1 - z * s1, x * s1 + z * c1];
+    const c2 = Math.cos(ax), s2 = Math.sin(ax); [y, z] = [y * c2 - z * s2, y * s2 + z * c2];
+    return [x, y, z];
+  }
+  const maxS = () => Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+  function draw() {
+    const now = performance.now() / 1000;
+    const sp = clamp(window.scrollY / maxS(), 0, 1);
+    canvas.style.opacity = "0.32";
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = "round"; ctx.shadowColor = "rgba(34,211,238,0.8)";
+    const D = Math.min(W, H);
+
+    shapes.forEach(sh => {
+      const R = D * sh.s;
+      const cx = W * sh.x + Math.sin(now * 0.25 + sh.ph) * 26;
+      const cy = H * sh.y + Math.cos(now * 0.2 + sh.ph) * 22;
+      const ay = now * sh.sx + sp * Math.PI * 2 + sh.ph;
+      const ax = now * sh.sy + Math.sin(now * 0.3) * 0.2;
+      const pr = sh.g.v.map(v => { const r = rot(v, ax, ay); return { x: cx + r[0] * R, y: cy + r[1] * R, z: r[2] }; });
+      // kenarlar (yakın parlak / uzak sönük)
+      for (const near of [false, true]) {
+        ctx.beginPath();
+        sh.g.e.forEach(([a, b]) => { if (((pr[a].z + pr[b].z) / 2 > 0) !== near) return; ctx.moveTo(pr[a].x, pr[a].y); ctx.lineTo(pr[b].x, pr[b].y); });
+        ctx.lineWidth = near ? 1.4 : 1; ctx.shadowBlur = near ? 8 : 3;
+        ctx.strokeStyle = near ? "rgba(130,228,255,0.95)" : "rgba(110,160,255,0.4)";
+        ctx.stroke();
+      }
+      // köşe noktacıkları
+      ctx.shadowBlur = 6; ctx.fillStyle = "rgba(200,245,255,0.9)";
+      pr.forEach(p => { if (p.z > 0) { ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2); ctx.fill(); } });
+    });
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
 // ── Count-up ───────────────────────────────────────────────
 const countIO = new IntersectionObserver((entries) => {
   entries.forEach(e => {
