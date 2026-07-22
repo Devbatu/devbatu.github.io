@@ -3,26 +3,88 @@
 // ─────────────────────────────────────────────────────────────
 window.PROFILE = {
   name: "Batuhan Çelikkaya",
-  handle: "devbatu",
-  role: "Full-Stack Developer",
+  handle: "Devbatu",
+  role: "Web Developer / Laravel",
   // Hero altındaki dönen başlıklar
-  roles: ["Full-Stack Developer", "Laravel & React Uzmanı", "AI Uygulama Geliştirici", "SaaS Mimarı"],
+  roles: ["Full-Stack Developer", "Laravel Developer", "AI Uygulama Geliştirici", "E-Ticaret Uzmanı"],
   tagline:
-    "Kurumsal ölçekte web platformları, yapay zekâ destekli SaaS ürünleri ve modern arayüzler tasarlayıp geliştiriyorum. Fikirden production'a kadar tüm süreci uçtan uca kurgularım.",
+    "Ölçeklenebilir, yüksek performanslı web uygulamaları geliştiren, sonuç odaklı bir Laravel geliştiricisiyim. Laravel MVC, RESTful API'ler ve veritabanı optimizasyonunda güçlüyüm; fikirden production'a kadar temiz, sürdürülebilir kod üretirim.",
   location: "Türkiye",
-  email: "defendtome35@gmail.com",
-  photo: "myface.png", // Portre fotoğrafın
+  email: "batuhan.celikkaya@hotmail.com",
+  phone: "+90 507 863 05 88",
+  cv: "assets/cv.pdf", // CV dosyanı buraya koy: Portfoy/assets/cv.pdf
+  photo: "myface.png",
   socials: [
-    { label: "GitHub", url: "https://github.com/devbatu", icon: "github" },
-    { label: "E-posta", url: "mailto:defendtome35@gmail.com", icon: "mail" },
+    { label: "GitHub", url: "https://github.com/Devbatu", icon: "github" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/batuhan-çelikkaya-3846b9176", icon: "linkedin" },
+    { label: "E-posta", url: "mailto:batuhan.celikkaya@hotmail.com", icon: "mail" },
   ],
-  // Öne çıkan yetenekler
+  // Öne çıkan yetenekler (CV'den)
   stack: [
-    "Laravel", "PHP", "React", "TypeScript", "Angular",
-    "FastAPI", "Python", "PostgreSQL", "Redis", "TailwindCSS",
-    "Docker", "AWS", "Livewire", "Node.js",
+    "Laravel", "PHP", "React.js", "Redux", "JavaScript", "TypeScript",
+    "Java", ".NET", "Python", "FastAPI", "MySQL", "PostgreSQL",
+    "REST API", "OOP", "SOLID", "Docker", "Kubernetes", "GitHub Actions",
+    "TailwindCSS", "Bootstrap", "Livewire", "Git",
   ],
 };
+
+// ─────────────────────────────────────────────────────────────
+//  DENEYİM (CV)
+// ─────────────────────────────────────────────────────────────
+window.EXPERIENCE = [
+  {
+    role: "Fullstack Developer",
+    company: "Batunet Technology",
+    points: [
+      "Laravel ve modern web teknolojileriyle web uygulamaları geliştirme.",
+      "RESTful API'ler ve ilişkisel veritabanlarıyla çalışma.",
+      "Özellik geliştirme, hata düzeltme ve performans iyileştirmeleri.",
+      "Temiz kod prensipleri ve agile geliştirme pratikleri.",
+    ],
+  },
+  {
+    role: "Fullstack Developer",
+    company: "Globaltex Fine Linens",
+    points: [
+      "İç sistemler ve e-ticaret için Laravel tabanlı uygulamalar geliştirme ve bakımı.",
+      "Backend iş mantığı, veritabanı sorguları ve API entegrasyonları.",
+      "Optimizasyon ve hata ayıklama ile uygulama performansını iyileştirme.",
+      "İş odaklı çözümler için birimler arası ekiplerle çalışma.",
+    ],
+  },
+  {
+    role: "E-Commerce & Fullstack Developer",
+    company: "TRK Textile",
+    points: [
+      "E-ticaret platformunun yeniden tasarımı ve optimizasyonuna katkı.",
+      "Kullanıcı deneyimi ve site performansını iyileştirme.",
+      "Laravel best-practice'lerine göre legacy kod refactor'ü.",
+      "Gelişmiş arama filtreleri ve kullanıcı yorum sistemi gibi özel özellikler.",
+    ],
+  },
+  {
+    role: "Backend Developer (Intern)",
+    company: "Polo Plus Makina Ar-Ge",
+    points: [
+      "Ödeme sistemleri dahil üçüncü parti API entegrasyonları.",
+      "Sayfa yükleme hızı ve SEO için veritabanı sorgu optimizasyonu.",
+      "Laravel ile özel bir CMS geliştirilmesine katkı.",
+      "İçerik ve geliştirme ekipleriyle sürekli iyileştirme.",
+    ],
+  },
+];
+
+// ─────────────────────────────────────────────────────────────
+//  EĞİTİM & DİLLER (CV)
+// ─────────────────────────────────────────────────────────────
+window.EDUCATION = [
+  { school: "Akdeniz Üniversitesi", field: "Bilgisayar Programcılığı", years: "2019 – 2021" },
+  { school: "Mehmet Akif Ersoy Üniversitesi", field: "Yönetim Bilişim Sistemleri (MIS)", years: "2021 – 2025" },
+];
+window.LANGUAGES = [
+  { name: "Türkçe", level: "Ana dil", pct: 100 },
+  { name: "İngilizce", level: "B2", pct: 75 },
+];
 
 // ─────────────────────────────────────────────────────────────
 //  PROJELER  —  yeni proje eklemek için bir obje kopyala
@@ -65,6 +127,8 @@ window.PROJECTS = [
     tags: ["FastAPI", "Python", "PyTorch", "React", "TypeScript", "Demucs"],
     highlights: ["Text-to-Music", "Ses klonlama", "Stem ayırma", "5 track mixer"],
     accent: "#ec4899",
+    link: "voicesong-pitch.html",
+    linkLabel: "Pitch Sunumu",
   },
   {
     title: "KriptoRich",

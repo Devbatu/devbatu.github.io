@@ -48,9 +48,21 @@ heroStats.forEach(s => { const d = el("div", "st"); d.innerHTML = `<b>${s.n}</b>
 (P.socials || []).forEach((s, i) => {
   const a = el("a", i === 0 ? "btn btn-primary" : "btn btn-ghost");
   a.href = s.url; a.textContent = s.label;
-  if (!s.url.startsWith("mailto:")) { a.target = "_blank"; a.rel = "noopener"; }
+  if (!/^(mailto:|tel:)/.test(s.url)) { a.target = "_blank"; a.rel = "noopener"; }
   $("#contactActions").appendChild(a);
 });
+if (P.phone) {
+  const t = el("a", "btn btn-ghost");
+  t.href = "tel:" + P.phone.replace(/\s/g, ""); t.textContent = P.phone;
+  $("#contactActions").appendChild(t);
+}
+if (P.cv) {
+  const cv = el("a", "btn btn-ghost cv-link");
+  cv.href = P.cv;
+  cv.setAttribute("download", "Batuhan-Celikkaya-CV.pdf");
+  cv.innerHTML = `CV İndir <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  $("#contactActions").appendChild(cv);
+}
 
 // ── Typewriter ─────────────────────────────────────────────
 const roles = (P.roles && P.roles.length) ? P.roles : [P.role || "Developer"];
@@ -93,6 +105,59 @@ CAPS.forEach(c => {
 });
 stackList.forEach(t => { const s = el("div", "stack-item"); s.innerHTML = `<span class="dot"></span>${t}`; $("#stackCloud").appendChild(s); });
 
+// ── Deneyim (timeline) ─────────────────────────────────────
+const EXPERIENCE = window.EXPERIENCE || [];
+const timeline = $("#timeline");
+if (timeline) EXPERIENCE.forEach((job, i) => {
+  const item = el("div", "tl-item reveal");
+  item.classList.add(i % 2 ? "rv-right" : "rv-left");
+  item.innerHTML = `
+    <div class="tl-dot"></div>
+    <div class="tl-card">
+      <div class="tl-head">
+        <h3>${job.role}</h3>
+        <span class="tl-company">${job.company}</span>
+      </div>
+      <ul class="tl-points">${(job.points || []).map(p => `<li>${p}</li>`).join("")}</ul>
+    </div>`;
+  timeline.appendChild(item);
+});
+
+// ── Eğitim & Diller ────────────────────────────────────────
+const EDUCATION = window.EDUCATION || [];
+const LANGUAGES = window.LANGUAGES || [];
+const eduList = $("#eduList");
+if (eduList) EDUCATION.forEach(e => {
+  const d = el("div", "edu-item");
+  d.innerHTML = `<b>${e.school}</b><span>${e.field}</span><em>${e.years}</em>`;
+  eduList.appendChild(d);
+});
+const langList = $("#langList");
+if (langList) {
+  LANGUAGES.forEach(l => {
+    const d = el("div", "lang-item");
+    d.innerHTML = `
+      <div class="lang-top"><span>${l.name}</span><span class="lang-lvl">${l.level}</span></div>
+      <div class="lang-bar"><i data-pct="${l.pct}"></i></div>`;
+    langList.appendChild(d);
+  });
+  // görünürce dolum animasyonu
+  const langBarIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.width = e.target.dataset.pct + "%"; langBarIO.unobserve(e.target); } });
+  }, { threshold: 0.4 });
+  $$(".lang-bar i", langList).forEach(b => langBarIO.observe(b));
+}
+
+// ── CV butonları (dosya yoksa hepsini gizle) ───────────────
+const cvLinks = $$(".cv-link");
+if (cvLinks.length) {
+  if (P.cv) {
+    fetch(P.cv, { method: "HEAD" })
+      .then(r => { if (!r.ok) cvLinks.forEach(b => b.style.display = "none"); })
+      .catch(() => cvLinks.forEach(b => b.style.display = "none"));
+  } else cvLinks.forEach(b => b.style.display = "none");
+}
+
 // ── Reveal (IntersectionObserver) — erken tanımlanır ───────
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
@@ -124,8 +189,9 @@ const filtersWrap = $("#filters");
 function renderWork(list) {
   workList.innerHTML = "";
   list.forEach((p, idx) => {
-    const row = el("article", "work-row");
+    const row = el(p.link ? "a" : "article", "work-row");
     row.style.setProperty("--row-accent", p.accent || "var(--accent)");
+    if (p.link) { row.href = p.link; row.target = "_blank"; row.rel = "noopener"; }
     row.innerHTML = `
       <div class="work-num">${String(idx + 1).padStart(2, "0")}</div>
       <div class="work-main">
@@ -134,6 +200,7 @@ function renderWork(list) {
           ${p.featured ? '<span class="badge-feat">Öne Çıkan</span>' : ""}
           <span class="work-cat">${p.category || ""}</span>
           <span>${p.year || ""}</span>
+          ${p.link ? `<span class="work-link-tag">▶ ${p.linkLabel || "Görüntüle"}</span>` : ""}
           <span class="work-tags">${(p.tags || []).slice(0, 4).map(t => `<span class="chip">${t}</span>`).join("")}</span>
         </div>
         <p class="work-desc">${p.summary || ""}</p>

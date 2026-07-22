@@ -22,6 +22,7 @@
       <a class="brand" href="#top"><span class="brand-dot"></span>dev<b>batu</b></a>
       <nav class="nav-links" id="navLinks">
         <a href="#work">Projeler</a>
+        <a href="#experience">Deneyim</a>
         <a href="#capabilities">Yetenekler</a>
         <a href="#github">GitHub</a>
         <a href="#about">Hakkımda</a>
@@ -55,7 +56,10 @@
             <a class="btn btn-primary" href="#work">Projelerimi Gör
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="btn btn-ghost" href="#contact">İletişime Geç</a>
+            <a class="btn btn-ghost cv-link" id="cvBtn" href="assets/cv.pdf" target="_blank" rel="noopener">
+              CV İndir
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
           </div>
         </div>
 
@@ -130,6 +134,20 @@
       </div>
     </section>
 
+    <!-- EXPERIENCE -->
+    <section class="section experience" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal">
+            <span class="eyebrow">Kariyer</span>
+            <h2 class="section-title">Deneyim</h2>
+          </div>
+          <p class="section-sub reveal">Laravel ve full-stack geliştirme üzerine profesyonel yolculuğum.</p>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
     <!-- CAPABILITIES -->
     <section class="section capabilities" id="capabilities">
       <div class="container">
@@ -189,9 +207,20 @@
         </div>
         <div class="about-cards reveal">
           <div class="mini-card"><b class="count" data-to="11">0</b><span>Proje</span></div>
-          <div class="mini-card"><b class="count" data-to="3" data-suffix="+">0</b><span>Yıl Deneyim</span></div>
-          <div class="mini-card"><b class="count" data-to="14" data-suffix="+">0</b><span>Teknoloji</span></div>
+          <div class="mini-card"><b class="count" data-to="4" data-suffix="+">0</b><span>Yıl Deneyim</span></div>
+          <div class="mini-card"><b class="count" data-to="20" data-suffix="+">0</b><span>Teknoloji</span></div>
           <div class="mini-card"><b>∞</b><span>Merak</span></div>
+        </div>
+      </div>
+
+      <div class="container edu-lang">
+        <div class="edu-block reveal">
+          <h3 class="block-title"><span class="block-ico">🎓</span> Eğitim</h3>
+          <div class="edu-list" id="eduList"></div>
+        </div>
+        <div class="lang-block reveal">
+          <h3 class="block-title"><span class="block-ico">🌐</span> Diller</h3>
+          <div class="lang-list" id="langList"></div>
         </div>
       </div>
     </section>
@@ -217,6 +246,7 @@
   </main>
 
   <!-- MASCOT GUIDE (anime ninja) -->
+  <div class="mascot-clip">
   <div class="mascot" id="mascot" data-side="right" aria-hidden="true">
     <div class="mascot-bubble" id="mascotBubble"><span id="mascotText"></span></div>
     <button class="mascot-body" id="mascotBody" aria-label="Rehber">
@@ -274,6 +304,7 @@
       </svg>
      </span>
     </button>
+  </div>
   </div>
 
   <script src="data.js"></script>
