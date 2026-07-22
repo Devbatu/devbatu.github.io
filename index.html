@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,16 +21,22 @@
     <div class="container nav-inner">
       <a class="brand" href="#top"><span class="brand-dot"></span>dev<b>batu</b></a>
       <nav class="nav-links" id="navLinks">
-        <a href="#work">Projeler</a>
-        <a href="#experience">Deneyim</a>
-        <a href="#capabilities">Yetenekler</a>
-        <a href="#github">GitHub</a>
-        <a href="#about">Hakkımda</a>
-        <a href="#contact">İletişim</a>
+        <a href="#work" data-i18n="nav.projects">Projeler</a>
+        <a href="#experience" data-i18n="nav.experience">Deneyim</a>
+        <a href="#capabilities" data-i18n="nav.capabilities">Yetenekler</a>
+        <a href="#github" data-i18n="nav.github">GitHub</a>
+        <a href="#about" data-i18n="nav.about">Hakkımda</a>
+        <a href="#contact" data-i18n="nav.contact">İletişim</a>
       </nav>
       <div class="nav-actions">
+        <div class="lang-switch" id="langSwitch">
+          <button class="icon-btn lang-btn" id="langBtn" aria-label="Dil / Language" aria-expanded="false">
+            <span id="langFlag">🇬🇧</span>
+          </button>
+          <div class="lang-menu" id="langMenu"></div>
+        </div>
         <button class="icon-btn" id="themeToggle" aria-label="Tema değiştir"></button>
-        <a class="btn btn-primary btn-sm hide-mobile" href="#contact">İletişime Geç</a>
+        <a class="btn btn-primary btn-sm hide-mobile" href="#contact" data-i18n="nav.cta">İletişime Geç</a>
         <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menü" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -44,20 +50,16 @@
       <div class="hero-bgword parallax" data-speed="0.4" aria-hidden="true">DEVELOPER</div>
       <div class="container hero-grid">
         <div class="hero-text">
-          <span class="pill anim-in"><span class="pulse"></span> Yeni projelere açığım</span>
-          <h1 class="hero-title">
-            <span class="line"><span>Fikirleri</span></span>
-            <span class="line"><span>çalışan <em class="grad-text">ürünlere</em></span></span>
-            <span class="line"><span>dönüştürüyorum.</span></span>
-          </h1>
+          <span class="pill anim-in"><span class="pulse"></span> <span data-i18n="hero.pill">Yeni projelere açığım</span></span>
+          <h1 class="hero-title" id="heroTitle"></h1>
           <h2 class="hero-role anim-in"><span class="roleType" id="roleType"></span><span class="caret">|</span></h2>
           <p class="hero-tag anim-in" id="pTag"></p>
           <div class="hero-cta anim-in">
-            <a class="btn btn-primary" href="#work">Projelerimi Gör
+            <a class="btn btn-primary" href="#work"><span data-i18n="hero.cta1">Projelerimi Gör</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
             <a class="btn btn-ghost cv-link" id="cvBtn" href="assets/cv.pdf" target="_blank" rel="noopener">
-              CV İndir
+              <span data-i18n="hero.cv">CV İndir</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
@@ -84,11 +86,11 @@
             <div class="hpiece chip-tech pos-c" data-depth="26"><div class="hp-in"><span>🤖</span> AI</div></div>
 
             <div class="hpiece stat-mini pos-d" data-depth="52">
-              <div class="hp-in"><b>11+</b><span>Proje</span></div>
+              <div class="hp-in"><b>11+</b><span data-i18n="heroPieces.stat">Proje</span></div>
             </div>
 
             <div class="hpiece status-pill pos-e" data-depth="20">
-              <div class="hp-in"><span class="pulse"></span> Şu an müsait</div>
+              <div class="hp-in"><span class="pulse"></span> <span data-i18n="heroPieces.available">Şu an müsait</span></div>
             </div>
 
             <div class="hpiece code-mini pos-f" data-depth="40">
@@ -125,8 +127,8 @@
       <div class="container">
         <div class="section-head">
           <div class="reveal">
-            <span class="eyebrow">Seçili Çalışmalar</span>
-            <h2 class="section-title">Projeler</h2>
+            <span class="eyebrow" data-i18n="work.eyebrow">Seçili Çalışmalar</span>
+            <h2 class="section-title" data-i18n="work.title">Projeler</h2>
           </div>
           <div class="filters reveal" id="filters"></div>
         </div>
@@ -139,10 +141,10 @@
       <div class="container">
         <div class="section-head">
           <div class="reveal">
-            <span class="eyebrow">Kariyer</span>
-            <h2 class="section-title">Deneyim</h2>
+            <span class="eyebrow" data-i18n="experienceSec.eyebrow">Kariyer</span>
+            <h2 class="section-title" data-i18n="experienceSec.title">Deneyim</h2>
           </div>
-          <p class="section-sub reveal">Laravel ve full-stack geliştirme üzerine profesyonel yolculuğum.</p>
+          <p class="section-sub reveal" data-i18n="experienceSec.sub">Laravel ve full-stack geliştirme üzerine profesyonel yolculuğum.</p>
         </div>
         <div class="timeline" id="timeline"></div>
       </div>
@@ -153,10 +155,10 @@
       <div class="container">
         <div class="section-head">
           <div class="reveal">
-            <span class="eyebrow">Ne Yapıyorum</span>
-            <h2 class="section-title">Yetenekler</h2>
+            <span class="eyebrow" data-i18n="capsSec.eyebrow">Ne Yapıyorum</span>
+            <h2 class="section-title" data-i18n="capsSec.title">Yetenekler</h2>
           </div>
-          <p class="section-sub reveal">Uçtan uca ürün geliştirmenin her katmanında çalışıyorum.</p>
+          <p class="section-sub reveal" data-i18n="capsSec.sub">Uçtan uca ürün geliştirmenin her katmanında çalışıyorum.</p>
         </div>
         <div class="cap-grid" id="capGrid"></div>
         <div class="stack-cloud reveal" id="stackCloud"></div>
@@ -168,8 +170,8 @@
       <div class="container">
         <div class="section-head">
           <div class="reveal">
-            <span class="eyebrow">Açık Kaynak</span>
-            <h2 class="section-title">GitHub'da</h2>
+            <span class="eyebrow" data-i18n="githubSec.eyebrow">Açık Kaynak</span>
+            <h2 class="section-title" data-i18n="githubSec.title">GitHub'da</h2>
           </div>
           <a class="btn btn-ghost reveal" id="ghProfileLink" href="https://github.com/devbatu" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7 0-.7 0-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.7 18 5 18 5c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
@@ -196,30 +198,26 @@
     <section class="section about" id="about">
       <div class="container about-grid">
         <div class="reveal">
-          <span class="eyebrow">Hakkımda</span>
-          <h2 class="section-title">Kod yazmayı bir zanaat olarak görüyorum.</h2>
+          <span class="eyebrow" data-i18n="about.eyebrow">Hakkımda</span>
+          <h2 class="section-title" data-i18n="about.title">Kod yazmayı bir zanaat olarak görüyorum.</h2>
           <p class="about-text" id="aboutText"></p>
-          <p class="about-text">
-            Laravel ekosisteminde derinleşmiş; React, Angular ve Python/FastAPI ile
-            modern, ölçeklenebilir ürünler geliştiren bir yazılımcıyım. Özellikle yapay
-            zekâ entegrasyonları ve çok kiracılı SaaS mimarileri üzerine çalışıyorum.
-          </p>
+          <p class="about-text" data-i18n="about.p2"></p>
         </div>
         <div class="about-cards reveal">
-          <div class="mini-card"><b class="count" data-to="11">0</b><span>Proje</span></div>
-          <div class="mini-card"><b class="count" data-to="4" data-suffix="+">0</b><span>Yıl Deneyim</span></div>
-          <div class="mini-card"><b class="count" data-to="20" data-suffix="+">0</b><span>Teknoloji</span></div>
-          <div class="mini-card"><b>∞</b><span>Merak</span></div>
+          <div class="mini-card"><b class="count" data-to="11">0</b><span data-i18n="about.mini.0">Proje</span></div>
+          <div class="mini-card"><b class="count" data-to="4" data-suffix="+">0</b><span data-i18n="about.mini.1">Yıl Deneyim</span></div>
+          <div class="mini-card"><b class="count" data-to="20" data-suffix="+">0</b><span data-i18n="about.mini.2">Teknoloji</span></div>
+          <div class="mini-card"><b>∞</b><span data-i18n="about.mini.3">Merak</span></div>
         </div>
       </div>
 
       <div class="container edu-lang">
         <div class="edu-block reveal">
-          <h3 class="block-title"><span class="block-ico">🎓</span> Eğitim</h3>
+          <h3 class="block-title"><span class="block-ico">🎓</span> <span data-i18n="about.eduTitle">Eğitim</span></h3>
           <div class="edu-list" id="eduList"></div>
         </div>
         <div class="lang-block reveal">
-          <h3 class="block-title"><span class="block-ico">🌐</span> Diller</h3>
+          <h3 class="block-title"><span class="block-ico">🌐</span> <span data-i18n="about.langTitle">Diller</span></h3>
           <div class="lang-list" id="langList"></div>
         </div>
       </div>
@@ -229,9 +227,9 @@
     <section class="section contact" id="contact">
       <div class="container">
         <div class="contact-card reveal">
-          <span class="eyebrow">İletişim</span>
-          <h2 class="section-title">Birlikte bir şeyler üretelim.</h2>
-          <p class="section-sub center">Bir proje fikrin mi var, yoksa sadece merhaba mı demek istiyorsun? Mesajın bir tık uzağında.</p>
+          <span class="eyebrow" data-i18n="contact.eyebrow">İletişim</span>
+          <h2 class="section-title" data-i18n="contact.title">Birlikte bir şeyler üretelim.</h2>
+          <p class="section-sub center" data-i18n="contact.sub">Bir proje fikrin mi var, yoksa sadece merhaba mı demek istiyorsun? Mesajın bir tık uzağında.</p>
           <div class="contact-actions" id="contactActions"></div>
         </div>
       </div>
@@ -240,7 +238,7 @@
     <footer class="footer">
       <div class="container footer-inner">
         <span>© <span id="year"></span> Batuhan Çelikkaya</span>
-        <span class="footer-made">Tasarım & kod ile üretildi ✦</span>
+        <span class="footer-made"><span data-i18n="footer">Tasarım & kod ile üretildi</span> ✦</span>
       </div>
     </footer>
   </main>
@@ -307,6 +305,7 @@
   </div>
   </div>
 
+  <script src="i18n.js"></script>
   <script src="data.js"></script>
   <script src="script.js"></script>
 </body>

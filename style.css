@@ -118,6 +118,26 @@ img { max-width: 100%; display: block; }
 .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
 .nav-actions { display: flex; align-items: center; gap: 12px; }
 
+/* Dil seçici */
+.lang-switch { position: relative; }
+.lang-btn { font-size: 1.05rem; }
+.lang-menu {
+  position: absolute; top: 50px; right: 0; min-width: 150px;
+  background: var(--surface-solid); border: 1px solid var(--border-strong); border-radius: 12px;
+  box-shadow: var(--shadow); padding: 6px; display: flex; flex-direction: column; gap: 2px;
+  opacity: 0; transform: translateY(-8px) scale(0.96); transform-origin: top right; pointer-events: none;
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease); z-index: 120;
+}
+.lang-switch.open .lang-menu { opacity: 1; transform: none; pointer-events: auto; }
+.lang-opt {
+  display: flex; align-items: center; gap: 9px; padding: 9px 12px; border-radius: 8px;
+  background: none; border: 0; color: var(--text); font-size: 0.9rem; font-weight: 500; cursor: pointer;
+  text-align: left; width: 100%; transition: background 0.2s, color 0.2s;
+}
+.lang-opt:hover { background: var(--surface); }
+.lang-opt.active { background: var(--surface); color: var(--accent); font-weight: 700; }
+.lang-flag { font-size: 1.1rem; }
+
 /* Hamburger (mobil) */
 .menu-btn { display: none; flex-direction: column; gap: 4px; }
 .menu-btn span { width: 18px; height: 2px; background: var(--text); border-radius: 2px; transition: transform 0.3s var(--ease), opacity 0.3s; }
