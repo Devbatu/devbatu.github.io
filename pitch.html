@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pitch — Batuhan Çelikkaya</title>
+  <link rel="stylesheet" href="pitch.css" />
+</head>
+<body>
+  <div class="pd-bg" aria-hidden="true">
+    <span class="pd-orb pd-orb1"></span><span class="pd-orb pd-orb2"></span><span class="pd-orb pd-orb3"></span>
+    <span class="pd-grid"></span>
+  </div>
+
+  <div class="pd-progress"><span id="pdProgress"></span></div>
+
+  <main class="pd-stage" id="pdStage" aria-live="polite"></main>
+
+  <!-- Kontroller -->
+  <button class="pd-nav pd-prev" id="pdPrev" aria-label="Önceki">‹</button>
+  <button class="pd-nav pd-next" id="pdNext" aria-label="Sonraki">›</button>
+
+  <div class="pd-bar">
+    <a class="pd-home" href="index.html" aria-label="Portföye dön">← Portföy</a>
+    <div class="pd-dots" id="pdDots"></div>
+    <div class="pd-count"><span id="pdNum">01</span> / <span id="pdTotal">07</span></div>
+  </div>
+
+  <!-- Dokunmatik: sağ/sol yarıya dokun -->
+  <button class="pd-tap pd-tap-l" id="pdTapL" aria-label="Önceki"></button>
+  <button class="pd-tap pd-tap-r" id="pdTapR" aria-label="Sonraki"></button>
+
+  <script src="pitch-data.js"></script>
+  <script src="pitch.js"></script>
+</body>
+</html>

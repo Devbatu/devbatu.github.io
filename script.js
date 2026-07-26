@@ -175,7 +175,7 @@ function renderWork(list) {
           ${p.featured ? `<span class="badge-feat">${T.work.featured}</span>` : ""}
           <span class="work-cat">${p.category}</span>
           <span>${p.year || ""}</span>
-          ${p.link ? `<span class="work-link-tag">▶ ${p.linkLabel || ""}</span>` : ""}
+          ${p.link ? `<span class="work-link-tag">▶ ${T.work.pitch}</span>` : ""}
           <span class="work-tags">${(p.tags || []).slice(0, 4).map(t => `<span class="chip">${t}</span>`).join("")}</span>
         </div>
         <p class="work-desc">${p.summary}</p>

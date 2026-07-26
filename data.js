@@ -24,17 +24,17 @@ window.PROFILE = {
 
 // Proje sırası + dile bağımsız alanlar. Çevrilen metinler i18n.js > projects[slug]
 window.PROJECTS = [
-  { slug: "epheusapp",       featured: true,  year: "2025", accent: "#f59e0b", tags: ["Laravel 12", "React 19", "TypeScript", "PostgreSQL", "Redis", "Docker"] },
-  { slug: "sosyalhane",      featured: true,  year: "2025", accent: "#8b5cf6", tags: ["Laravel 12", "Angular 20", "PostgreSQL", "FFmpeg", "OpenAI", "Stripe"] },
-  { slug: "voicesong",       featured: true,  year: "2025", accent: "#ec4899", tags: ["FastAPI", "Python", "PyTorch", "React", "TypeScript", "Demucs"], link: "voicesong-pitch.html" },
-  { slug: "kriptorich",      featured: true,  year: "2025", accent: "#22c55e", tags: ["React", "WebSocket", "TradingView", "Node.js"] },
-  { slug: "kitap-tiryakisi", featured: false, year: "2024", accent: "#3b82f6", tags: ["Laravel", "PHP", "MySQL", "Blade"] },
-  { slug: "housing4u",       featured: false, year: "2024", accent: "#06b6d4", tags: ["Laravel", "PHP", "MySQL"] },
-  { slug: "procotton",       featured: false, year: "2024", accent: "#14b8a6", tags: ["Laravel", "Livewire", "Alpine.js", "TailwindCSS"] },
-  { slug: "batucommerce",    featured: false, year: "2024", accent: "#ef4444", tags: ["Laravel", "PHP", "MySQL"] },
-  { slug: "celaning",        featured: false, year: "2024", accent: "#0ea5e9", tags: ["Laravel", "PHP", "Blade"] },
-  { slug: "finance-growth",  featured: false, year: "2024", accent: "#a855f7", tags: ["HTML", "CSS", "JavaScript"] },
-  { slug: "bookingpro",      featured: false, year: "2024", accent: "#f97316", tags: ["HTML", "CSS", "JavaScript", "PWA"] },
+  { slug: "epheusapp",       featured: true,  year: "2025", accent: "#f59e0b", tags: ["Laravel 12", "React 19", "TypeScript", "PostgreSQL", "Redis", "Docker"], link: "pitch.html?p=epheusapp" },
+  { slug: "sosyalhane",      featured: true,  year: "2025", accent: "#8b5cf6", tags: ["Laravel 12", "Angular 20", "PostgreSQL", "FFmpeg", "OpenAI", "Stripe"], link: "pitch.html?p=sosyalhane" },
+  { slug: "voicesong",       featured: true,  year: "2025", accent: "#ec4899", tags: ["FastAPI", "Python", "PyTorch", "React", "TypeScript", "Demucs"], link: "pitch.html?p=voicesong" },
+  { slug: "kriptorich",      featured: true,  year: "2025", accent: "#22c55e", tags: ["React", "WebSocket", "TradingView", "Node.js"], link: "pitch.html?p=kriptorich" },
+  { slug: "kitap-tiryakisi", featured: false, year: "2024", accent: "#3b82f6", tags: ["Laravel", "PHP", "MySQL", "Blade"], link: "pitch.html?p=kitap-tiryakisi" },
+  { slug: "housing4u",       featured: false, year: "2024", accent: "#06b6d4", tags: ["Laravel", "PHP", "MySQL"], link: "pitch.html?p=housing4u" },
+  { slug: "procotton",       featured: false, year: "2024", accent: "#14b8a6", tags: ["Laravel", "Livewire", "Alpine.js", "TailwindCSS"], link: "pitch.html?p=procotton" },
+  { slug: "batucommerce",    featured: false, year: "2024", accent: "#ef4444", tags: ["Laravel", "PHP", "MySQL"], link: "pitch.html?p=batucommerce" },
+  { slug: "celaning",        featured: false, year: "2024", accent: "#0ea5e9", tags: ["Laravel", "PHP", "Blade"], link: "pitch.html?p=celaning" },
+  { slug: "finance-growth",  featured: false, year: "2024", accent: "#a855f7", tags: ["HTML", "CSS", "JavaScript"], link: "pitch.html?p=finance-growth" },
+  { slug: "bookingpro",      featured: false, year: "2024", accent: "#f97316", tags: ["HTML", "CSS", "JavaScript", "PWA"], link: "pitch.html?p=bookingpro" },
 ];
 
 // Yetenek kartı ikonları (metinler i18n.js > caps)
