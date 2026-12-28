@@ -35,7 +35,7 @@ window.PROJECTS = [
   { slug: "celaning",        featured: false, year: "2024", accent: "#0ea5e9", tags: ["Laravel", "PHP", "Blade"], link: "pitch.html?p=celaning" },
   { slug: "finance-growth",  featured: false, year: "2024", accent: "#a855f7", tags: ["HTML", "CSS", "JavaScript"], link: "pitch.html?p=finance-growth" },
   { slug: "bookingpro",      featured: false, year: "2024", accent: "#f97316", tags: ["HTML", "CSS", "JavaScript", "PWA"], link: "pitch.html?p=bookingpro" },
-  { slug: "qr-menu-bilgilendirme", featured: false, year: "2026", accent: "#10b981", tags: ["QR Menü", "Web"], link: "" },
+  { slug: "qr-menu-bilgilendirme", featured: true, year: "2026", accent: "#10b981", tags: ["QR Menü", "Laravel", "WhatsApp", "Analytics"], link: "assets/akilli-qr-menu.pdf" },
 ];
 
 // Yetenek kartı ikonları (metinler i18n.js > caps)
